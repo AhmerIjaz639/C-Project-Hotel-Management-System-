@@ -1,7 +1,7 @@
 //****************************************************************************************************
-*********//
+
 //****************************************************************************************************
-*********//
+
 // //
 // ----> HOTEL MANAGEMENT AND RESERVATION SYSTEM //
 // //
@@ -14,9 +14,9 @@
 // //
 // //
 //****************************************************************************************************
-*********//
+
 //****************************************************************************************************
-*********//
+
 //...................................................................................................................
 //...................................................................................................................
 
@@ -24,11 +24,13 @@
 #include <string>
 #include <ctime>
 #include <cstring>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 // Group 1: User Authentication Functions
 void loadingEffect(); // Function to show a loading effect
-bool compareStrings(const char* str1, const char* str2, int length); // Function to compare two
-strings
+bool compareStrings(const char* str1, const char* str2, int length); // Function to compare two strings
+
 bool humanVerification(); // Function for human verification
 // Group 2: User Interface Functions
 void displayWelcomeNote(); // Function to display a welcome note
@@ -306,9 +308,9 @@ int calculateNights(const string& checkInDate, const string& checkOutDate) {
 int checkInDay, checkInMonth, checkInYear;
 int checkOutDay, checkOutMonth, checkOutYear;
 // Parse the dates into day, month, and year
-sscanf_s(checkInDate.c_str(), "%d/%d/%d", &checkInDay, &checkInMonth, &checkInYear);
-sscanf_s(checkOutDate.c_str(), "%d/%d/%d", &checkOutDay, &checkOutMonth,
-&checkOutYear);
+sscanf(checkInDate.c_str(), "%d/%d/%d", &checkInDay, &checkInMonth, &checkInYear);
+sscanf(checkOutDate.c_str(), "%d/%d/%d", &checkOutDay, &checkOutMonth, &checkOutYear);
+
 // Convert both dates to "days since epoch" and calculate the difference (simplified version)
 int checkInTotalDays = checkInYear * 365 + checkInMonth * 30 + checkInDay;
 int checkOutTotalDays = checkOutYear * 365 + checkOutMonth * 30 + checkOutDay;
@@ -479,8 +481,8 @@ return;
 }
 cout << "Available Food Items:\n";
 for (int i = 0; i < selectedMenuSize; ++i) {
-cout << i + 1 << ". " << selectedMenu[i].name << " - " << selectedMenu[i].price << "
-PKR\n";
+cout << i + 1 << ". " << selectedMenu[i].name << " - " << selectedMenu[i].price << " PKR\n";
+;
 }
 cout << "Select an item number from the menu: ";
 int itemChoice;
@@ -490,8 +492,7 @@ cout << "Invalid item selection.\n";
 return;
 }
 FoodItem selectedFood = selectedMenu[itemChoice - 1];
-cout << "Delivery Options:\n1. Room Service - 200 PKR\n2. Self-Pickup - Free\nEnter your
-choice: ";
+cout << "Delivery Options:\n1. Room Service - 200 PKR\n2. Self-Pickup - Free\nEnter your choice: ";
 cin >> deliveryOption;
 double deliveryCost = 0.0;
 if (deliveryOption == 1) {
@@ -674,7 +675,7 @@ getline(cin, issueDescription); // Get the full line of input
 // Log the maintenance request
 if (maintenanceCount < 100) { // Check if there's space for a new request
 maintenanceRequests[maintenanceCount].roomNumber = guestList[guestID].roomNumber;
-maintenanceRequests[maintenanceCount].issueD escription = issueDescription;
+maintenanceRequests[maintenanceCount].issueDescription = issueDescription;
 maintenanceRequests[maintenanceCount].resolved = false; // Initially not resolved
 maintenanceCount++;
 cout << "Maintenance request logged for room " << guestList[guestID].roomNumber
@@ -784,7 +785,7 @@ return userAnswer == answer;
 }
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////
-//********************************************** T H E E N
-D **************************************************************
+//********************************************** T H E  E N D **********************************************
+
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////
